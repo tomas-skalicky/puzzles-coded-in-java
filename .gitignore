@@ -9,7 +9,6 @@
 # Compiled sources
 #####
 *.class
-bin/
 build/
 test-output/
 
