@@ -12,6 +12,27 @@ public class TwoRectanglesIntersection {
         }
     }
 
+    /**
+     * Calculates the area of the intersection of two axis-aligned rectangles, each given by its lower-left
+     * and upper-right corner.
+     *
+     * <pre>
+     *                  +------------------+ (r,s)
+     *                  |        2         |
+     *    +-------------+-------+ (m,n)    |
+     *    |        1    |#######|          |
+     *    |             |#######|          |
+     *    |             +-------+----------+
+     *    |           (p,q)     |
+     *    +---------------------+
+     *  (k,l)
+     *
+     *  # = intersection, width = min(m,r) - max(k,p), height = min(n,s) - max(l,q)
+     * </pre>
+     *
+     * @return the intersection area; 0 if the rectangles do not overlap or only touch; -1 if the area does
+     *         not fit into an {@code int}
+     */
     static int solve(final int k, final int l, final int m, final int n, final int p, final int q,
             final int r, final int s) {
         final Point rectangle1LowerLeft = new Point(k, l);

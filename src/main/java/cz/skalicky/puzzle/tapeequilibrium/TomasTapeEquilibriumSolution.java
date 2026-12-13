@@ -3,7 +3,7 @@ package cz.skalicky.puzzle.tapeequilibrium;
 import java.util.Arrays;
 
 /**
- * @see https://codility.com/programmers/task/tape_equilibrium
+ * @see <a href="https://codility.com/programmers/task/tape_equilibrium">Codility: TapeEquilibrium</a>
  * @author Tomas Skalicky
  */
 class TomasTapeEquilibriumSolution implements TapeEquilibriumSolution {
