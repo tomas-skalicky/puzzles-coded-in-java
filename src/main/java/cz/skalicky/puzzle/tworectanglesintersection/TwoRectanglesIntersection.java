@@ -1,7 +1,5 @@
 package cz.skalicky.puzzle.tworectanglesintersection;
 
-import org.springframework.util.Assert;
-
 public class TwoRectanglesIntersection {
 
     private static class Point {
@@ -14,16 +12,7 @@ public class TwoRectanglesIntersection {
         }
     }
 
-    public static void main(String[] args) {
-
-        Assert.isTrue(solve(0, 2, 5, 10, 3, 1, 20, 15) == 16, "expected 16");
-        Assert.isTrue(solve(0, 2, 5, 10, 5, 1, 20, 15) == 0, "expected 0");
-        Assert.isTrue(solve(0, 2, 5, 10, 5, 10, 20, 15) == 0, "expected 0");
-        Assert.isTrue(solve(0, 2, 5, Integer.MAX_VALUE / 2, 2, 10, 20, Integer.MAX_VALUE) == -1, "expected -1");
-        System.out.println("SUCCESS");
-    }
-
-    private static int solve(final int k, final int l, final int m, final int n, final int p, final int q,
+    static int solve(final int k, final int l, final int m, final int n, final int p, final int q,
             final int r, final int s) {
         final Point rectangle1LowerLeft = new Point(k, l);
         final Point rectangle1UpperRight = new Point(m, n);

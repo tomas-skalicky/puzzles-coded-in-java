@@ -2,6 +2,7 @@
 # Gradle folders and files
 #####
 .gradle/
+.kotlin/
 
 
 #####
