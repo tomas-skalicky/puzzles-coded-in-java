@@ -1,10 +1,7 @@
 #####
-# Gradle foldes and files
+# Gradle folders and files
 #####
 .gradle/
-gradle/
-gradlew
-gradlew.bat
 
 
 #####
