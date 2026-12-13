@@ -15,16 +15,6 @@ test-output/
 
 
 #####
-# Eclipse folders and files
-#####
-.metadata/
-Servers/
-.project
-.classpath
-.settings/
-
-
-#####
 # IntelliJ folders and files
 #####
 .idea/
