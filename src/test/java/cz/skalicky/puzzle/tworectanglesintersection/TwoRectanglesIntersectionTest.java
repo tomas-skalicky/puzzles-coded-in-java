@@ -94,4 +94,68 @@ class TwoRectanglesIntersectionTest {
         assertThat(TwoRectanglesIntersection.solve(0, 2, 5, Integer.MAX_VALUE / 2, 2, 10, 20, Integer.MAX_VALUE))
                 .isEqualTo(-1);
     }
+
+    /**
+     * <pre>
+     *  A = B
+     *
+     *    +-----------------------------------------+ (2000000000,1)
+     *    |#########################################|
+     *    +-----------------------------------------+
+     *  (-2000000000,0)
+     *
+     *  width = 2000000000 - (-2000000000) = 4000000000, which does not fit into an int,
+     *  so area = 4000000000 x 1 does not fit either
+     * </pre>
+     */
+    @Test
+    void overlapWidthExceedingIntRange_IntersectionCalculated_ReturnsMinusOne() {
+
+        assertThat(TwoRectanglesIntersection.solve(-2_000_000_000, 0, 2_000_000_000, 1, -2_000_000_000, 0,
+                2_000_000_000, 1)).isEqualTo(-1);
+    }
+
+    /**
+     * <pre>
+     *  A = B
+     *
+     *    +---+ (1,2000000000)
+     *    |###|
+     *    |###|
+     *    |###|
+     *    |###|
+     *    +---+
+     *  (0,-2000000000)
+     *
+     *  height = 2000000000 - (-2000000000) = 4000000000, which does not fit into an int,
+     *  so area = 1 x 4000000000 does not fit either
+     * </pre>
+     */
+    @Test
+    void overlapHeightExceedingIntRange_IntersectionCalculated_ReturnsMinusOne() {
+
+        assertThat(TwoRectanglesIntersection.solve(0, -2_000_000_000, 1, 2_000_000_000, 0, -2_000_000_000, 1,
+                2_000_000_000)).isEqualTo(-1);
+    }
+
+    /**
+     * <pre>
+     *  A = B
+     *
+     *    +-------------------+ (2000000000,2000000000)
+     *    |###################|
+     *    |###################|
+     *    |###################|
+     *    +-------------------+
+     *  (-2000000000,-2000000000)
+     *
+     *  area = 4000000000 x 4000000000 = 1.6 x 10^19, which does not fit even into a long
+     * </pre>
+     */
+    @Test
+    void overlapAreaExceedingLongRange_IntersectionCalculated_ReturnsMinusOne() {
+
+        assertThat(TwoRectanglesIntersection.solve(-2_000_000_000, -2_000_000_000, 2_000_000_000, 2_000_000_000,
+                -2_000_000_000, -2_000_000_000, 2_000_000_000, 2_000_000_000)).isEqualTo(-1);
+    }
 }

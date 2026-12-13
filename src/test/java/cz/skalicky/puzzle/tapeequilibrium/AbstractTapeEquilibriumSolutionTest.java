@@ -78,4 +78,20 @@ abstract class AbstractTapeEquilibriumSolutionTest {
 
         assertThat(createSolution().solution(new int[] { 3, 1, 2, 4, 3 })).isEqualTo(1);
     }
+
+    /**
+     * <pre>
+     *  before:  [ 3   1   2   4   3 ]
+     *  after:   [ 3   1   2   4   3 ]   the caller's array is not modified
+     * </pre>
+     */
+    @Test
+    void anyTape_SolutionCalculated_LeavesTapeUnchanged() {
+
+        final int[] tape = { 3, 1, 2, 4, 3 };
+
+        createSolution().solution(tape);
+
+        assertThat(tape).containsExactly(3, 1, 2, 4, 3);
+    }
 }

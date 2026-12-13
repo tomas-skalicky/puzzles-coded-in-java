@@ -52,9 +52,15 @@ public class TwoRectanglesIntersection {
                 || (intersectionLowerLeft.y >= intersectionUpperRight.y)) {
             return 0;
         } else {
-            final int length = intersectionUpperRight.x - intersectionLowerLeft.x;
-            final int high = intersectionUpperRight.y - intersectionLowerLeft.y;
-            final long product = length * (long) high;
+            // long: the difference of two ints can exceed the int range
+            final long length = (long) intersectionUpperRight.x - intersectionLowerLeft.x;
+            final long high = (long) intersectionUpperRight.y - intersectionLowerLeft.y;
+            // Both sides are at least 1, so a side outside the int range makes the area too big as well.
+            // Checking it first keeps the product below 2^62, so it cannot overflow the long.
+            if (length > Integer.MAX_VALUE || high > Integer.MAX_VALUE) {
+                return -1;
+            }
+            final long product = length * high;
             if (product > Integer.MAX_VALUE) {
                 return -1;
             } else {
