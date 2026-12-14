@@ -15,12 +15,14 @@ public class Solution {
             return 0;
         }
 
+        final var sortedNums = Arrays.stream(nums).sorted().toArray();
+
         final ForkJoinPool pool = new ForkJoinPool(3);
         try {
-            final List<ForkJoinTask<BigInteger>> tasks = new ArrayList<>(nums.length);
-            for (int targetGroupSize = 1; targetGroupSize <= nums.length; targetGroupSize++) {
+            final List<ForkJoinTask<BigInteger>> tasks = new ArrayList<>(sortedNums.length);
+            for (int targetGroupSize = 1; targetGroupSize <= sortedNums.length; targetGroupSize++) {
                 final int currentTargetGroupSize = targetGroupSize;
-                tasks.add(pool.submit(() -> createGroupsAndReturnTheirPowerTotal(nums, 0, new int[currentTargetGroupSize], 0, BigInteger.ZERO)));
+                tasks.add(pool.submit(() -> createGroupsAndReturnTheirPowerTotal(sortedNums, 0, new int[currentTargetGroupSize], 0, BigInteger.ZERO)));
             }
 
             BigInteger total = BigInteger.ZERO;
@@ -47,7 +49,7 @@ public class Solution {
     }
 
     private BigInteger calculateGroupPower(final int[] subGroup) {
-        final BigInteger max = BigInteger.valueOf(Arrays.stream(subGroup).max().getAsInt());
-        return max.multiply(max).multiply(BigInteger.valueOf(Arrays.stream(subGroup).min().getAsInt()));
+        final BigInteger max = BigInteger.valueOf(subGroup[subGroup.length-1]);
+        return max.multiply(max).multiply(BigInteger.valueOf(subGroup[0]));
     }
 }
