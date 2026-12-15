@@ -14,7 +14,7 @@ public class Solution {
 
         int responseTimesCount = Integer.parseInt(bufferedReader.readLine().trim());
 
-        List<Integer> responseTimes = IntStream.range(0, responseTimesCount).mapToObj(i -> {
+        List<Integer> responseTimes = IntStream.range(0, responseTimesCount).mapToObj(_ -> {
                     try {
                         return bufferedReader.readLine().replaceAll("\\s+$", "");
                     } catch (IOException ex) {
