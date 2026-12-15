@@ -112,7 +112,7 @@ class TwoRectanglesIntersectionTest {
     void overlapWidthExceedingIntRange_IntersectionCalculated_ReturnsMinusOne() {
 
         assertThat(TwoRectanglesIntersection.solve(-2_000_000_000, 0, 2_000_000_000, 1, -2_000_000_000, 0,
-                2_000_000_000, 1)).isEqualTo(-1);
+                                                   2_000_000_000, 1)).isEqualTo(-1);
     }
 
     /**
@@ -135,7 +135,7 @@ class TwoRectanglesIntersectionTest {
     void overlapHeightExceedingIntRange_IntersectionCalculated_ReturnsMinusOne() {
 
         assertThat(TwoRectanglesIntersection.solve(0, -2_000_000_000, 1, 2_000_000_000, 0, -2_000_000_000, 1,
-                2_000_000_000)).isEqualTo(-1);
+                                                   2_000_000_000)).isEqualTo(-1);
     }
 
     /**
@@ -155,7 +155,13 @@ class TwoRectanglesIntersectionTest {
     @Test
     void overlapAreaExceedingLongRange_IntersectionCalculated_ReturnsMinusOne() {
 
-        assertThat(TwoRectanglesIntersection.solve(-2_000_000_000, -2_000_000_000, 2_000_000_000, 2_000_000_000,
-                -2_000_000_000, -2_000_000_000, 2_000_000_000, 2_000_000_000)).isEqualTo(-1);
+        assertThat(TwoRectanglesIntersection.solve(-2_000_000_000,
+                                                   -2_000_000_000,
+                                                   2_000_000_000,
+                                                   2_000_000_000,
+                                                   -2_000_000_000,
+                                                   -2_000_000_000,
+                                                   2_000_000_000,
+                                                   2_000_000_000)).isEqualTo(-1);
     }
 }

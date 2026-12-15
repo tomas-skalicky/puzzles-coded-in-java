@@ -22,7 +22,11 @@ public class Solution {
             final List<ForkJoinTask<BigInteger>> tasks = new ArrayList<>(sortedNums.length);
             for (int targetGroupSize = 1; targetGroupSize <= sortedNums.length; targetGroupSize++) {
                 final int currentTargetGroupSize = targetGroupSize;
-                tasks.add(pool.submit(() -> createGroupsAndReturnTheirPowerTotal(sortedNums, 0, new int[currentTargetGroupSize], 0, BigInteger.ZERO)));
+                tasks.add(pool.submit(() -> createGroupsAndReturnTheirPowerTotal(sortedNums,
+                                                                                 0,
+                                                                                 new int[currentTargetGroupSize],
+                                                                                 0,
+                                                                                 BigInteger.ZERO)));
             }
 
             BigInteger total = BigInteger.ZERO;
@@ -35,7 +39,11 @@ public class Solution {
         }
     }
 
-    private BigInteger createGroupsAndReturnTheirPowerTotal(final int[] allHeroes, final int firstUnprocessedHeroIndex, final int[] groupOfTargetSize, final int currentGroupSize, final BigInteger interimGroupPowerTotal) {
+    private BigInteger createGroupsAndReturnTheirPowerTotal(final int[] allHeroes,
+                                                            final int firstUnprocessedHeroIndex,
+                                                            final int[] groupOfTargetSize,
+                                                            final int currentGroupSize,
+                                                            final BigInteger interimGroupPowerTotal) {
         if (groupOfTargetSize.length == currentGroupSize) {
             return calculateGroupPower(groupOfTargetSize);
         } else if (firstUnprocessedHeroIndex >= allHeroes.length) {
@@ -43,13 +51,21 @@ public class Solution {
         }
 
         groupOfTargetSize[currentGroupSize] = allHeroes[firstUnprocessedHeroIndex];
-        final BigInteger totalIfCurrentGroupMember = createGroupsAndReturnTheirPowerTotal(allHeroes, firstUnprocessedHeroIndex + 1, groupOfTargetSize, currentGroupSize + 1, interimGroupPowerTotal);
-        final BigInteger totalIfCurrentNotGroupMember = createGroupsAndReturnTheirPowerTotal(allHeroes, firstUnprocessedHeroIndex + 1, groupOfTargetSize, currentGroupSize, interimGroupPowerTotal);
+        final BigInteger totalIfCurrentGroupMember = createGroupsAndReturnTheirPowerTotal(allHeroes,
+                                                                                          firstUnprocessedHeroIndex + 1,
+                                                                                          groupOfTargetSize,
+                                                                                          currentGroupSize + 1,
+                                                                                          interimGroupPowerTotal);
+        final BigInteger totalIfCurrentNotGroupMember = createGroupsAndReturnTheirPowerTotal(allHeroes,
+                                                                                             firstUnprocessedHeroIndex + 1,
+                                                                                             groupOfTargetSize,
+                                                                                             currentGroupSize,
+                                                                                             interimGroupPowerTotal);
         return totalIfCurrentGroupMember.add(totalIfCurrentNotGroupMember).add(interimGroupPowerTotal);
     }
 
     private BigInteger calculateGroupPower(final int[] subGroup) {
-        final BigInteger max = BigInteger.valueOf(subGroup[subGroup.length-1]);
+        final BigInteger max = BigInteger.valueOf(subGroup[subGroup.length - 1]);
         return max.multiply(max).multiply(BigInteger.valueOf(subGroup[0]));
     }
 }

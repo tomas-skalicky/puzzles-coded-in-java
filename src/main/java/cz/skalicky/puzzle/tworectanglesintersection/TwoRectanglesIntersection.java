@@ -31,10 +31,10 @@ public class TwoRectanglesIntersection {
      * </pre>
      *
      * @return the intersection area; 0 if the rectangles do not overlap or only touch; -1 if the area does
-     *         not fit into an {@code int}
+     * not fit into an {@code int}
      */
     static int solve(final int k, final int l, final int m, final int n, final int p, final int q,
-            final int r, final int s) {
+                     final int r, final int s) {
         final Point rectangle1LowerLeft = new Point(k, l);
         final Point rectangle1UpperRight = new Point(m, n);
         final Point rectangle2LowerLeft = new Point(p, q);

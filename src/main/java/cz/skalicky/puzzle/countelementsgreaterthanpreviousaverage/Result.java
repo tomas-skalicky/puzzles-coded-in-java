@@ -25,7 +25,7 @@ public class Result {
             final var currentResponseTime = BigDecimal.valueOf(responseTimes.get(i));
             if (currentResponseTime.compareTo(
                     alreadyProcessedTimeSum.divide(BigDecimal.valueOf(alreadyProcessedTimeCount),
-                            RoundingMode.HALF_UP)) > 0) {
+                                                   RoundingMode.HALF_UP)) > 0) {
                 ++greaterThanAverageTimesCount;
             }
             ++alreadyProcessedTimeCount;
