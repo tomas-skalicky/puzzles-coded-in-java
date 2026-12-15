@@ -17,8 +17,8 @@ public class Solution {
 
         final var sortedNums = Arrays.stream(nums).sorted().toArray();
 
-        final ForkJoinPool pool = new ForkJoinPool(3);
-        try {
+
+        try (final ForkJoinPool pool = new ForkJoinPool(3)) {
             final List<ForkJoinTask<BigInteger>> tasks = new ArrayList<>(sortedNums.length);
             for (int targetGroupSize = 1; targetGroupSize <= sortedNums.length; targetGroupSize++) {
                 final int currentTargetGroupSize = targetGroupSize;
@@ -34,8 +34,6 @@ public class Solution {
                 total = total.add(task.join());
             }
             return total.mod(MODULO).intValue();
-        } finally {
-            pool.shutdown();
         }
     }
 
