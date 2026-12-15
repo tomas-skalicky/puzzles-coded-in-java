@@ -7,16 +7,15 @@ public class Solution {
         if (prices.length < 2) {
             return 0;
         } else {
+            final var maxPriceIncreases = calculateMaxPriceIncreases(prices);
+            final var maxPriceDecreases = calculateMaxPriceDecreases(prices);
+
             int maxPriceIncreaseSumYet = 0;
 
-            var firstTransactionCalculationData = new FirstTransactionCalculationData(0, prices[0]);
             for (int i = 1; i < prices.length; ++i) {
-                firstTransactionCalculationData = findFirstTransactionMaxPriceIncrease(firstTransactionCalculationData,
-                                                                                       prices[i]);
-                int currentMaxPriceIncreaseSum = firstTransactionCalculationData.currentMaxPriceIncrease() + findMaxPriceIncrease(
-                        prices,
-                        i,
-                        prices.length);
+                int currentMaxPriceIncreaseSum = maxPriceIncreases[i] + ((i + 1) < prices.length
+                                                                         ? maxPriceDecreases[i + 1]
+                                                                         : 0);
                 if (currentMaxPriceIncreaseSum > maxPriceIncreaseSumYet) {
                     maxPriceIncreaseSumYet = currentMaxPriceIncreaseSum;
                 }
@@ -25,40 +24,31 @@ public class Solution {
         }
     }
 
-    private FirstTransactionCalculationData findFirstTransactionMaxPriceIncrease(final FirstTransactionCalculationData calculationData,
-                                                                                 final int currentPrice) {
-        if (currentPrice < calculationData.currentMinPrice()) {
-            return new FirstTransactionCalculationData(calculationData.currentMaxPriceIncrease(), currentPrice);
-        } else if (currentPrice > calculationData.currentMinPrice()) {
-            var currentPriceIncrease = currentPrice - calculationData.currentMinPrice();
-            if (currentPriceIncrease > calculationData.currentMaxPriceIncrease()) {
-                return new FirstTransactionCalculationData(currentPriceIncrease,
-                                                           calculationData.currentMinPrice());
+    private int[] calculateMaxPriceIncreases(final int[] prices) {
+        int[] maxPriceIncreases = new int[prices.length];
+        maxPriceIncreases[0] = 0;
+        int currentMinPrice = prices[0];
+        for (int i = 1; i < prices.length; ++i) {
+            final var currentPrice = prices[i];
+            maxPriceIncreases[i] = Math.max(maxPriceIncreases[i - 1], currentPrice - currentMinPrice);
+            if (currentPrice < currentMinPrice) {
+                currentMinPrice = currentPrice;
             }
         }
-        return calculationData;
+        return maxPriceIncreases;
     }
 
-    private int findMaxPriceIncrease(final int[] prices,
-                                     final int startPriceIndexIncluded,
-                                     final int endPriceIndexExcluded) {
-        if (startPriceIndexIncluded >= endPriceIndexExcluded - 1) {
-            return 0;
-        } else {
-            int currentMaxPriceIncrease = 0;
-            int currentMinPrice = prices[startPriceIndexIncluded];
-            for (int i = startPriceIndexIncluded + 1; i < endPriceIndexExcluded; ++i) {
-                final var currentPrice = prices[i];
-                if (currentPrice < currentMinPrice) {
-                    currentMinPrice = currentPrice;
-                } else if (currentPrice > currentMinPrice) {
-                    var currentPriceIncrease = currentPrice - currentMinPrice;
-                    if (currentPriceIncrease > currentMaxPriceIncrease) {
-                        currentMaxPriceIncrease = currentPriceIncrease;
-                    }
-                }
+    private int[] calculateMaxPriceDecreases(final int[] prices) {
+        int[] maxPriceDecreases = new int[prices.length];
+        maxPriceDecreases[prices.length - 1] = 0;
+        int currentMaxPrice = prices[prices.length - 1];
+        for (int i = prices.length - 2; i >= 0; --i) {
+            final var currentPrice = prices[i];
+            maxPriceDecreases[i] = Math.max(maxPriceDecreases[i + 1], currentMaxPrice - currentPrice);
+            if (currentPrice > currentMaxPrice) {
+                currentMaxPrice = currentPrice;
             }
-            return currentMaxPriceIncrease;
         }
+        return maxPriceDecreases;
     }
 }
