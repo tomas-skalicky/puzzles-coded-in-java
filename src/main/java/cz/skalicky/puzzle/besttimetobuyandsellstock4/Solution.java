@@ -1,0 +1,81 @@
+package cz.skalicky.puzzle.besttimetobuyandsellstock4;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static cz.skalicky.puzzle.besttimetobuyandsellstock4.PositionType.*;
+
+public class Solution {
+    public int maxProfit(int k, int[] prices) {
+        if (prices.length < 2) {
+            return 0;
+        }
+
+        final List<Map<PositionType, Integer>> profitSoFarByCurrentPositionByTransactionCount = new ArrayList<>();
+        profitSoFarByCurrentPositionByTransactionCount.add(0, new HashMap<>());
+        profitSoFarByCurrentPositionByTransactionCount.get(0).put(NONE, 0);
+
+        profitSoFarByCurrentPositionByTransactionCount.add(1, new HashMap<>());
+        profitSoFarByCurrentPositionByTransactionCount.get(1).put(LONG, -prices[0]);
+
+        var maxCurrentTransactionCountIndex = 1;
+
+        for (int i = 1; i < prices.length; ++i) {
+            final var currentPrice = prices[i];
+
+            for (var transactionCountIndex = maxCurrentTransactionCountIndex; transactionCountIndex >= 0; --transactionCountIndex) {
+                final var profitSoFarByCurrentPosition = profitSoFarByCurrentPositionByTransactionCount.get(
+                        transactionCountIndex);
+
+                // Currently I don't hold
+                // -> I can stay NONE. Then, no processing of the map needed.
+                // -> I can sell. Then, process all SHORTs in the map.
+                // -> I can buy. Then, process all SHORTs in the map.
+                if (profitSoFarByCurrentPosition.containsKey(NONE) && transactionCountIndex < k) {
+                    if (transactionCountIndex == maxCurrentTransactionCountIndex) {
+                        ++maxCurrentTransactionCountIndex;
+                        profitSoFarByCurrentPositionByTransactionCount.add(maxCurrentTransactionCountIndex,
+                                                                           new HashMap<>());
+                    }
+                    var profitSoFarByCurrentPositionBy1MoreTransaction = profitSoFarByCurrentPositionByTransactionCount.get(
+                            transactionCountIndex + 1);
+
+                    final var newLongProfitSoFar = profitSoFarByCurrentPosition.get(NONE) - currentPrice;
+                    final var currentLongProfitSoFarBy1MoreTransaction = profitSoFarByCurrentPositionBy1MoreTransaction.get(
+                            LONG);
+                    profitSoFarByCurrentPositionBy1MoreTransaction.put(LONG,
+                                                                       currentLongProfitSoFarBy1MoreTransaction == null
+                                                                       ? newLongProfitSoFar
+                                                                       : Math.max(newLongProfitSoFar,
+                                                                                  currentLongProfitSoFarBy1MoreTransaction));
+                }
+
+                // Currently I'm LONG
+                // -> I can stay LONG. Then, no processing of the map needed.
+                // -> I can sell. Then, process all LONGs in the map.
+                if (profitSoFarByCurrentPosition.containsKey(LONG)) {
+                    final var newLongProfitSoFar = profitSoFarByCurrentPosition.get(LONG) + currentPrice;
+                    final var currentNoneProfitSoFar = profitSoFarByCurrentPosition.getOrDefault(NONE, 0);
+                    profitSoFarByCurrentPosition.put(NONE, Math.max(newLongProfitSoFar, currentNoneProfitSoFar));
+                }
+            }
+        }
+
+        return findNoHolderMaxProfit(profitSoFarByCurrentPositionByTransactionCount, maxCurrentTransactionCountIndex);
+    }
+
+    int findNoHolderMaxProfit(final List<Map<PositionType, Integer>> profitSoFarByCurrentPositionByTransactionCount,
+                              int maxCurrentTransactionCountIndex) {
+        var currentMaxProfit = 0;
+        for (var transactionCountIndex = maxCurrentTransactionCountIndex; transactionCountIndex >= 0; --transactionCountIndex) {
+            final var profitSoFarByCurrentPosition = profitSoFarByCurrentPositionByTransactionCount.get(
+                    transactionCountIndex);
+            if (profitSoFarByCurrentPosition.containsKey(NONE)) {
+                currentMaxProfit = Math.max(currentMaxProfit, profitSoFarByCurrentPosition.get(NONE));
+            }
+        }
+        return currentMaxProfit;
+    }
+}
