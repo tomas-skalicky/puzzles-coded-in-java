@@ -6,18 +6,32 @@ public class Solution {
             return 0;
         }
 
-        long profitIfNoChange = calculateProfit(prices, strategy);
-        long currentMaxProfit = profitIfNoChange;
+        var profitIfNoChange = calculateProfit(prices, strategy);
+        var currentMaxProfit = profitIfNoChange;
 
-        if (k <= prices.length) {
-            for (int kStartIndex = 0; kStartIndex < strategy.length - k + 1; ++kStartIndex) {
-                long currentProfit = profitIfNoChange;
-                for (int i = 0; i < k; ++i) {
-                    currentProfit -= (long) prices[kStartIndex + i] * strategy[kStartIndex + i];
-                }
-                for (int i = k / 2; i < k; ++i) {
-                    currentProfit += prices[kStartIndex + i];
-                }
+        if (k > 0 && k <= prices.length) {
+            var kStartIndex = 0;
+            var currentProfit = profitIfNoChange;
+            for (var i = 0; i < k; ++i) {
+                currentProfit -= (long) prices[kStartIndex + i] * strategy[kStartIndex + i];
+            }
+            for (var i = k / 2; i < k; ++i) {
+                currentProfit += prices[kStartIndex + i];
+            }
+            if (currentMaxProfit < currentProfit) {
+                currentMaxProfit = currentProfit;
+            }
+
+            for (kStartIndex = 1; kStartIndex < strategy.length - k + 1; ++kStartIndex) {
+                var previousKStartIndex = kStartIndex - 1;
+                currentProfit += (long) prices[previousKStartIndex] * strategy[previousKStartIndex];
+
+                var currentKHalfIndex = kStartIndex + k / 2 - 1;
+                currentProfit -= prices[currentKHalfIndex];
+
+                var currentKEndIndex = kStartIndex + k - 1;
+                currentProfit -= (long) prices[currentKEndIndex] * strategy[currentKEndIndex];
+                currentProfit += prices[currentKEndIndex];
                 if (currentMaxProfit < currentProfit) {
                     currentMaxProfit = currentProfit;
                 }
