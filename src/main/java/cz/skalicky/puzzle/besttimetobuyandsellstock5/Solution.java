@@ -13,13 +13,13 @@ public class Solution {
             return 0;
         }
 
-        final List<Map<PositionType, Long>> profitSoFarByCurrentPositionByTransactionCount = new ArrayList<Map<PositionType, Long>>();
+        final List<Map<PositionType, Long>> profitSoFarByCurrentPositionByTransactionCount = new ArrayList<>();
         profitSoFarByCurrentPositionByTransactionCount.add(0, new HashMap<>());
         profitSoFarByCurrentPositionByTransactionCount.get(0).put(NONE, 0L);
 
         profitSoFarByCurrentPositionByTransactionCount.add(1, new HashMap<>());
         profitSoFarByCurrentPositionByTransactionCount.get(1).put(SHORT, (long) prices[0]);
-        profitSoFarByCurrentPositionByTransactionCount.get(1).put(PositionType.LONG, (long) -prices[0]);
+        profitSoFarByCurrentPositionByTransactionCount.get(1).put(LONG, (long) -prices[0]);
 
         var maxCurrentTransactionCountIndex = 1;
 
@@ -34,7 +34,7 @@ public class Solution {
                 // -> I can stay NONE. Then, no processing of the map needed.
                 // -> I can sell. Then, process all SHORTs in the map.
                 // -> I can buy. Then, process all SHORTs in the map.
-                if (profitSoFarByCurrentPosition.containsKey(PositionType.NONE) && transactionCountIndex < k) {
+                if (profitSoFarByCurrentPosition.containsKey(NONE) && transactionCountIndex < k) {
                     if (transactionCountIndex == maxCurrentTransactionCountIndex) {
                         ++maxCurrentTransactionCountIndex;
                         profitSoFarByCurrentPositionByTransactionCount.add(maxCurrentTransactionCountIndex,
@@ -43,7 +43,7 @@ public class Solution {
                     var profitSoFarByCurrentPositionBy1MoreTransaction = profitSoFarByCurrentPositionByTransactionCount.get(
                             transactionCountIndex+1);
 
-                    final var newLongProfitSoFar = profitSoFarByCurrentPosition.get(PositionType.NONE) - currentPrice;
+                    final var newLongProfitSoFar = profitSoFarByCurrentPosition.get(NONE) - currentPrice;
                     final var currentLongProfitSoFarBy1MoreTransaction = profitSoFarByCurrentPositionBy1MoreTransaction.get(
                             LONG);
                     profitSoFarByCurrentPositionBy1MoreTransaction.put(LONG,
@@ -52,7 +52,7 @@ public class Solution {
                                                                        : Math.max(newLongProfitSoFar,
                                                                                   currentLongProfitSoFarBy1MoreTransaction));
 
-                    final var newShortProfitSoFar = profitSoFarByCurrentPosition.get(PositionType.NONE) + currentPrice;
+                    final var newShortProfitSoFar = profitSoFarByCurrentPosition.get(NONE) + currentPrice;
                     final var currentShortProfitSoFarBy1MoreTransaction = profitSoFarByCurrentPositionBy1MoreTransaction.get(
                             SHORT);
                     profitSoFarByCurrentPositionBy1MoreTransaction.put(SHORT,
@@ -65,8 +65,8 @@ public class Solution {
                 // Currently I'm LONG
                 // -> I can stay LONG. Then, no processing of the map needed.
                 // -> I can sell. Then, process all LONGs in the map.
-                if (profitSoFarByCurrentPosition.containsKey(PositionType.LONG)) {
-                    final var newLongProfitSoFar = profitSoFarByCurrentPosition.get(PositionType.LONG) + currentPrice;
+                if (profitSoFarByCurrentPosition.containsKey(LONG)) {
+                    final var newLongProfitSoFar = profitSoFarByCurrentPosition.get(LONG) + currentPrice;
                     final var currentNoneProfitSoFar = profitSoFarByCurrentPosition.getOrDefault(NONE, 0L);
                     profitSoFarByCurrentPosition.put(NONE, Math.max(newLongProfitSoFar, currentNoneProfitSoFar));
                 }
@@ -74,8 +74,8 @@ public class Solution {
                 // Currently I'm SHORT
                 // -> I can stay SHORT. Then, no processing of the map needed.
                 // -> I can buy. Then, process all SHORTs in the map.
-                if (profitSoFarByCurrentPosition.containsKey(PositionType.SHORT)) {
-                    final var newShortProfitSoFar = profitSoFarByCurrentPosition.get(PositionType.SHORT) - currentPrice;
+                if (profitSoFarByCurrentPosition.containsKey(SHORT)) {
+                    final var newShortProfitSoFar = profitSoFarByCurrentPosition.get(SHORT) - currentPrice;
                     final var currentNoneProfitSoFar = profitSoFarByCurrentPosition.getOrDefault(NONE, 0L);
                     profitSoFarByCurrentPosition.put(NONE, Math.max(newShortProfitSoFar, currentNoneProfitSoFar));
                 }
@@ -87,7 +87,7 @@ public class Solution {
 
     long findNoHolderMaxProfit(final List<Map<PositionType, Long>> profitSoFarByCurrentPositionByTransactionCount,
                                int maxCurrentTransactionCountIndex) {
-        long currentMaxProfit = 0L;
+        var currentMaxProfit = 0L;
         for (var transactionCountIndex = maxCurrentTransactionCountIndex; transactionCountIndex >= 0; --transactionCountIndex) {
             final var profitSoFarByCurrentPosition = profitSoFarByCurrentPositionByTransactionCount.get(
                     transactionCountIndex);
