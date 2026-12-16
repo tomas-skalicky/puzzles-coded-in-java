@@ -6,22 +6,21 @@ public class Solution {
             return 0;
         }
 
-        long currentMaxProfit = calculateProfit(prices, strategy);
+        long profitIfNoChange = calculateProfit(prices, strategy);
+        long currentMaxProfit = profitIfNoChange;
 
         if (k <= prices.length) {
-            int[] tempStrategy = strategy.clone();
             for (int kStartIndex = 0; kStartIndex < strategy.length - k + 1; ++kStartIndex) {
-                for (int i = 0; i < k / 2; ++i) {
-                    tempStrategy[kStartIndex + i] = 0;
+                long currentProfit = profitIfNoChange;
+                for (int i = 0; i < k; ++i) {
+                    currentProfit -= (long) prices[kStartIndex + i] * strategy[kStartIndex + i];
                 }
                 for (int i = k / 2; i < k; ++i) {
-                    tempStrategy[kStartIndex + i] = 1;
+                    currentProfit += prices[kStartIndex + i];
                 }
-                final var profit = calculateProfit(prices, tempStrategy);
-                if (currentMaxProfit < profit) {
-                    currentMaxProfit = profit;
+                if (currentMaxProfit < currentProfit) {
+                    currentMaxProfit = currentProfit;
                 }
-                tempStrategy[kStartIndex] = strategy[kStartIndex];
             }
         }
         return currentMaxProfit;
